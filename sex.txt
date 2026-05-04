@@ -1,2 +1,33 @@
-sexxxxxxxxxxxxxx
-do it 
+You can absolutely push the same code to two Git repositories. There are a couple of clean ways to do it—pick based on how you want to work.
+
+✅ Method 1: One remote, multiple URLs (best for automatic push)
+
+This lets you run one push command, and it pushes to both repos.
+
+Step 1: Add second repo URL to origin
+git remote set-url --add origin <repo-1-url>
+git remote set-url --add origin <repo-2-url>
+Step 2: Verify
+git remote -v
+
+You should see two URLs under origin (push).
+
+Step 3: Push
+git push origin main
+
+👉 Now it will push to both repos automatically.
+
+✅ Method 2: Use two remotes (more control)
+Step 1: Add remotes
+git remote add origin <repo-1-url>
+git remote add backup <repo-2-url>
+Step 2: Push separately
+git push origin main
+git push backup main
+
+👉 Good if:
+
+You want to push to one repo sometimes
+Different branches per repo
+✅ Method 3: Push to both in one command (manual)
+git push origin main && git push backup main
